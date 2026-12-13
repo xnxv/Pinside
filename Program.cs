@@ -11,6 +11,8 @@ using Microsoft.Web.WebView2.Wpf;
 sealed class PinSide : Window
 {
     const string Home = "https://www.pinterest.com/";
+    const string Login = Home + "login/";
+    readonly StackPanel loginHelp = new() { Visibility = Visibility.Collapsed, Margin = new Thickness(12, 4, 12, 10) };
     static readonly string Data = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PinSide");
     readonly WebView2 web = new();
@@ -35,6 +37,26 @@ sealed class PinSide : Window
         Content = layout;
         DockPanel.SetDock(bar, Dock.Top);
         layout.Children.Add(bar);
+        DockPanel.SetDock(loginHelp, Dock.Top);
+        layout.Children.Add(loginHelp);
+        loginHelp.Children.Add(new TextBlock {
+            Text = "Google sign-in stays in your browser. To sign in here, use Pinterest’s QR code or your Pinterest email and password.",
+            TextWrapping = TextWrapping.Wrap
+        });
+        var actions = new WrapPanel();
+        loginHelp.Children.Add(actions);
+        void AddChoice(string label, Action action)
+        {
+            var button = new Button { Content = label, Padding = new Thickness(8, 4, 8, 4), Margin = new Thickness(0, 8, 6, 0) };
+            button.Click += (_, _) => {
+                loginHelp.Visibility = Visibility.Collapsed;
+                action();
+            };
+            actions.Children.Add(button);
+        }
+        AddChoice("QR or email", () => web.CoreWebView2.Navigate(Login));
+        AddChoice("Use browser", () => LaunchBrowser(new Uri(Login)));
+        AddChoice("Dismiss", () => { });
         DockPanel.SetDock(notice, Dock.Top);
         layout.Children.Add(notice);
         layout.Children.Add(web);
@@ -146,15 +168,26 @@ sealed class PinSide : Window
         notice.Visibility = message.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    static bool OpenExternal(string address)
+    bool OpenExternal(string address)
     {
         if (!Uri.TryCreate(address, UriKind.Absolute, out var uri)) return true;
+        // Pinterest owns the OAuth callback. A detached popup cannot return
+        // its result to WebView2, and Google disallows embedded OAuth.
+        if (uri.IdnHost == "accounts.google.com") {
+            loginHelp.Visibility = Visibility.Visible;
+            return true;
+        }
         if (uri.Scheme != "https" && uri.Scheme != "http") return true;
         if (uri.Scheme == "https" && (uri.Host == "pinterest.com" ||
             uri.Host.EndsWith(".pinterest.com", StringComparison.OrdinalIgnoreCase))) return false;
+        LaunchBrowser(uri);
+        return true;
+    }
+
+    static void LaunchBrowser(Uri uri)
+    {
         try { Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true }); }
         catch (System.ComponentModel.Win32Exception) { MessageBox.Show("Couldn’t open the default browser."); }
-        return true;
     }
 
     async Task StartBrowser()
@@ -264,6 +297,10 @@ sealed class PinSide : Window
             core.NavigationStarting += (_, e) => e.Cancel = OpenExternal(e.Uri);
             core.NewWindowRequested += (_, e) => {
                 e.Handled = true;
+                if (string.IsNullOrEmpty(e.Uri) || e.Uri == "about:blank") {
+                    loginHelp.Visibility = Visibility.Visible;
+                    return;
+                }
                 if (!OpenExternal(e.Uri)) core.Navigate(e.Uri);
             };
             core.NavigationCompleted += (_, e) => {

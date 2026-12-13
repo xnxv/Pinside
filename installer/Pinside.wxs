@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="*" Name="Pinside" Language="1033" Version="1.0.0" Manufacturer="Pinside" UpgradeCode="DC3A3D3B-0167-4414-A339-2CD25B648235">
+  <Product Id="*" Name="Pinside" Language="1033" Version="1.0.1" Manufacturer="Pinside" UpgradeCode="DC3A3D3B-0167-4414-A339-2CD25B648235">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64"/>
     <MajorUpgrade DowngradeErrorMessage="A newer version of Pinside is already installed."/>
     <MediaTemplate EmbedCab="yes" CompressionLevel="none"/>
