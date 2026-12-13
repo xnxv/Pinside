@@ -6,7 +6,7 @@
   <p><a href="https://github.com/xnxv/Pinside/releases/latest">Release notes</a> · <a href="#getting-started">Getting started</a> · <a href="#uninstall">Uninstall</a></p>
 </div>
 
-Keep a mood board next to your canvas, browse your home feed, or let ideas drift by while you draw. Pinside opens Pinterest in a compact Windows app with a few extra controls above the page.
+Keep your home feed next to your windows with less stutter :) Let pins drift by while you use your computer. Pinside opens Pinterest in a compact Windows app with a few extra controls above the page.
 
 ## Getting started
 
@@ -14,9 +14,7 @@ Keep a mood board next to your canvas, browse your home feed, or let ideas drift
 2. Choose **Install**, then **Finish**. Open the red cat from your desktop or Start menu.
 3. Sign in with your Pinterest email and password, or use **Continue with QR code**.
 
-**Usually sign in with Google?** Sign in to the Pinterest mobile app with Google first. Connect your phone and PC to the same Wi-Fi, select **QR or email** in Pinside, and scan Pinterest’s QR code with your phone camera. Confirm on your phone. [Pinterest’s login guide](https://help.pinterest.com/en/article/log-in-and-out-of-pinterest)
-
-Google sign-in in a separate browser only signs you in there. Pinside cannot receive that session. **Use browser** opens a fresh Pinterest login page in your default browser.
+**Usually sign in with Google?** Try signing in using the WR code first. Signing in with google can sometimes not work :\
 
 Built for 64-bit Windows 10 and 11. The installer includes .NET. If your PC needs it, Microsoft provides the [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). This release is unsigned, so Windows may show an unknown-publisher prompt.
 
